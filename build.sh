@@ -8,12 +8,19 @@ git clone --depth 1 --branch devel https://github.com/TASEmulators/freej2me-plus
 
 cd upstream
 
-# Corrigir compatibilidade com o compilador Java moderno
-sed -i -E 's/(source|target)="(1\.5|5)"/\1="8"/g' build.xml
+# Corrigir versões antigas do Java nos arquivos XML
+find . -name '*.xml' -type f -exec sed -i -E \
+'s/(1\.5|1\.6|1\.7)/1.8/g' {} +
 
-ant
+# Forçar Java 8 no Ant
+ant -Dant.build.javac.source=8 \
+    -Dant.build.javac.target=8 \
+    -Djavac.source=8 \
+    -Djavac.target=8
 
-make -C src/libretro -j2 platform=unix CC=arm-linux-gnueabihf-gcc CXX=arm-linux-gnueabihf-g++
+make -C src/libretro -j2 platform=unix \
+    CC=arm-linux-gnueabihf-gcc \
+    CXX=arm-linux-gnueabihf-g++
 
 core=$(find src/libretro -name '*libretro.so' -print -quit)
 test -n "$core"
