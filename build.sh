@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 root="$PWD"
+python3 -m zipfile -e source.zip "$root"
 cd source
 ant -Dsource.version=8 -Dtarget.version=8
 make -C src/libretro -j2 platform=unix CC=arm-linux-gnueabihf-gcc CXX=arm-linux-gnueabihf-g++
